@@ -2,7 +2,11 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("SalesWebMvcContext") ?? throw new InvalidOperationException("Connection string 'SalesWebMvcContext' not found.");
 
-builder.Services.AddDbContext<SalesWebMvcContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<SalesWebMvcContext>(options =>
+    options.UseMySql(
+        connectionString,
+        ServerVersion.AutoDetect(connectionString)
+    ));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
